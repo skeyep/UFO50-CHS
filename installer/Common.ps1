@@ -52,7 +52,7 @@ function Resolve-UFO50GamePath {
         $content = Get-Content -LiteralPath $libraryFile -Raw -Encoding UTF8
         foreach ($match in [regex]::Matches($content, '"path"\s+"([^"]+)"')) {
             $libraryRoot = $match.Groups[1].Value -replace '\\\\', '\'
-            Add-PathCandidate -Candidates $directCandidates -Path (Join-Path $libraryRoot 'steamapps\common\UFO 50')
+            Add-PathCandidate -Candidates $directCandidates -Path ([IO.Path]::Combine($libraryRoot, 'steamapps\common\UFO 50'))
         }
     }
 

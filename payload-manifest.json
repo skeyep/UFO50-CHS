@@ -1,6 +1,6 @@
 {
-  "version": "1.2.9",
-  "generatedAt": "2026-11-26T16:56:15.2159122Z",
+  "version": "1.2.10",
+  "generatedAt": "2026-12-12T06:21:04.7362415Z",
   "files": [
     {
       "path": "Check-UFO50-CHS.cmd",
@@ -24,8 +24,8 @@
     },
     {
       "path": "installer/Common.ps1",
-      "sha256": "75863B8074A6E78344E7BB5D8C7089C72D1240101802340573CF1D08DF851EEB",
-      "size": 6858
+      "sha256": "CE6A1AB82E781C55ECA06CA420FC2B57289FA9C5089CE5ABE99F953F7AC7FB52",
+      "size": 6869
     },
     {
       "path": "installer/Install-UFO50-CHS.ps1",
@@ -284,7 +284,7 @@
     },
     {
       "path": "payload/ext/JAPANESE/49_Text.json",
-      "sha256": "11E39AFE01BAC8CE76289FFD4A27B555A48277661E9B51FF313B1C9A06822B5E",
+      "sha256": "824918A58E0B84FE16F6A91AFFCC6E13DB7EAA34F1A3C0C2B0BDC3FA19185DC1",
       "size": 4208
     },
     {
@@ -324,8 +324,8 @@
     },
     {
       "path": "payload/patch-font.csx",
-      "sha256": "5FE8A46039BA18EFE6FD13D8E2DE752CB606CAB33322CDF91C9E17FC448D43AA",
-      "size": 350882
+      "sha256": "93B7E1C98012F25389FDC80B8D69266E40483C4D45C1C538D432DCAEE9DA84B3",
+      "size": 351233
     },
     {
       "path": "README.txt",
@@ -334,8 +334,8 @@
     },
     {
       "path": "release-config.json",
-      "sha256": "49A2592FCEE0B4FD26D0995AD9A503D10AFCB58F16EB61C4C2F562EA24438B27",
-      "size": 869
+      "sha256": "499FDCBB8C110F28D1A35DE8CCDF9C013CDBB80A16BB39CD77D229FAF57387CF",
+      "size": 870
     },
     {
       "path": "THIRD-PARTY-NOTICES.md",

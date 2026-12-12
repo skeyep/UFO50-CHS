@@ -50,6 +50,7 @@ void AppendArtTitleFrames(string spriteName, string assetName, int expectedFrame
         sprite.Textures.Add(new UndertaleSprite.TextureEntry { Texture = item });
     }
 }
+var railMissionTitleTextureId = Data.EmbeddedTextures.Count;
 AppendArtTitleFrames("s13_MissionBrief", "rail-mission-titles.png", 8, 96, 24, 20, 384, 216);
 AppendArtTitleFrames("s13_MissionBrief", "rail-ending.png", 28, 24, 26, 1, 384, 216);
 AppendArtTitleFrames("s13_MissionBrief", "rail-status.png", 29, 160, 32, 10, 384, 216);
@@ -5180,7 +5181,7 @@ Feedback1101Replace("gml_Object_o50_Game_Draw_0",
 // Western and gradient titles use art; plain course labels scale the existing font.
 Feedback1101Replace("gml_Object_o13_Game_Draw_0",
     "draw_text_centered(midX, 8, drawLevel.missionName, 16);",
-    "if (global.language == global.LANG_JAPANESE && i >= 1 && i <= 20) draw_sprite(s13_MissionBrief, 7 + i, midX - 48, 8); else draw_text_centered(midX, 8, drawLevel.missionName, 16);");
+    $"var _chsRailTitleDrawn = false; if (global.language == global.LANG_JAPANESE && i >= 1 && i <= 20 && 7 + i < sprite_get_number(s13_MissionBrief)) {{ var _chsRailTitleTexture = {railMissionTitleTextureId}; if (texture_is_ready(_chsRailTitleTexture)) {{ draw_sprite(s13_MissionBrief, 7 + i, midX - 48, 8); _chsRailTitleDrawn = true; }} else {{ texture_prefetch(_chsRailTitleTexture); }} }} if (!_chsRailTitleDrawn) draw_text_centered(midX, 8, drawLevel.missionName, 16);");
 Feedback1101Replace("gml_Object_o13_Game_Draw_0",
     "draw_text_centered(centerX, viewy + 96, string_even(currLevel.missionName, 3), 16);",
     "if (global.language == global.LANG_JAPANESE && lvl >= 1 && lvl <= 20) draw_sprite(s13_MissionBrief, 7 + lvl, centerX - 48, viewy + 96); else draw_text_centered(centerX, viewy + 96, string_even(currLevel.missionName, 3), 16);");
